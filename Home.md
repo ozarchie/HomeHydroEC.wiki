@@ -1,20 +1,19 @@
 Welcome to the HomeHydroEC wiki!
 
 # Overview
-This project seeks to create a simple EC measurement device based on the work of Michael Ratcliffe  
-Michael used the two prongs of a US style AC plug as the probe tips to measure the EC of a hydroponic nutrient solution  
-The plugs have a geometry that allows for EC measurements in the 1us to 1mS range  
-The probes have a value called the cell constant which relates the geometry of the probe to the electrical conductivity  
-The probes need to be compensated for the difference in temperature from the reference temperature (25C)  
-See Michaels blog for more detail  
+This project seeks to create a simple EC measurement device based on the work of Michael Ratcliffe. Michael used the two prongs of a US style AC plug as the probe tips to measure the EC of a hydroponic nutrient solution.  
+The plugs have a geometry that allows for EC measurements in the 1us to 1mS range. The probes have a value called the cell constant which relates the geometry of the probe to the electrical conductivity. The probes need to be compensated for the difference in temperature from the reference temperature (25C).  
+See Michaels blog for more detail ...    
 An Arduino is used to drive voltage onto the probe and determine the EC of the solution  
 ## Probe Description
-US plugs are available in many different metals, but ones for export are typically solid metal, with a hard exterior coating. The probes are typically 1.7cm long, .6cm wide and are suitable for EC measurements in the 1uS to 1mS range 
-In the original design, one probe tip is connected to a digital output pin on the Arduino
-The other probe tip is connected to a sense resistor which is then connected to a second Arduino pin  
-The first output is driven high (5V) and the second output is driven low (0V)  
-The voltage at the junction of the probe tip and the sense resistor is measured.  
-The voltage drop is in the ratio of (1/EC) of the solution and the resistance of the sense resistor  
+US plugs are available in many different metals, but ones for export are typically solid metal, with a hard exterior coating. The probes are typically 1.7cm long, .6cm wide and are suitable for EC measurements in the 1uS to 1mS range.  
+In the original design -  
+
+1. One probe tip is connected to a digital output pin on the Arduino. 
+1. The other probe tip is connected to a sense resistor which is then connected to a second digital output pin.  
+1. The first output is driven high (5V) and the second output is driven low (0V).  
+1. The voltage at the junction of the probe tip and the sense resistor is measured.  
+1. The voltage drop is in the ratio of (1/EC) of the solution and the resistance of the sense resistor.    
 
 The hardware used is similar, but an extra resistor and an extra analog input allows the use of a square wave drive to the solution  
 The goal is to reduce fouling on the probe. This is achieved by changing the polarity of the measurement each time a reading is accumulated.  
