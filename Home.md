@@ -17,6 +17,8 @@ The hardware used is similar, but an extra resistor and an extra analog input al
 
 The goal of using the square wave is to reduce fouling on the probe. This is achieved by changing the polarity of the measurement each time a reading is accumulated by swapping which pin is positive and which pin is ground. The analog input is sensed at the top of the resistor in the ground leg and the voltage used to determine the sense current (Is) using Is=Vs/Rs. The resistance, Rec, of the solution can then be calculated using Rec=Vec/Is, where Vec is the voltage across the prongs. The uncompensated EC (ECu) is calculated using ECu=Kcell/Rec, where Kcell is the cell constant. The temperature sensed by the 18B20 is then used to compensate using EC = ECu/(1+(TemperatureCoef/100)*(T−25)).  
 
+Formulae Summary
+----------------  
     Is  = Vs/Rs  
     Rec = Vec/Is
     ECu = Kcell/Rec
@@ -35,15 +37,17 @@ The goal of using the square wave is to reduce fouling on the probe. This is ach
     1 mol/l NaCl          85 mS/cm
     1 mol/l HCl           332 mS/cm
 
-## Calculation of the probe cell constant, K:  
 
+## Calculation of the probe cell constant, Kcell  
+------------------------------------------------  
     Cell constant = Kcell = s/A
      where
      s = separation in cm between the electrodes (prongs)
      A = area in cm2 of the electrodes (prongs)
 
 ### Area of prongs
-     A = 2 * ((l * w) + (l * t)) // Side faces (two)
+------------------  
+    A = 2 * ((l * w) + (l * t)) // Side faces (two)
                       + w * t               //  + End
                       - 2 * (pi * r^2)      //  - Holes
                       + (2 * pi * r) * t    //  + Internal annulus
@@ -53,11 +57,24 @@ The goal of using the square wave is to reduce fouling on the probe. This is ach
      t = thickness of prongs
      r = radius of holes in prongs
 
+### Adjusted Area of prongs
+---------------------------  
+Experimentation suggests that the areas on the edges and the reverse faces only contribute to fringe effects, that is, they are negligible. The formula is simplified to:  
 
+     A = ((l * w) + (l * t)) // Side face
+                      - (pi * r^2)      //  - Hole
+
+
+## Measured Kcell
+
+In practice, the cell constant is determined by measuring a calibrated solution with a known ECcal and the value is derived using the measured Rec:  
+
+    Kcell = ECcal/Rec
 
 ## Compensation for Temperature
 
     EC = (Kcell / R) / (1 + (TemperatureCoef/100) * (T−25))
+
 
 ### Determination of the temperature coefficient (θ)
 
@@ -76,13 +93,18 @@ The temperature coefficients of the following electrolytes generally fall into t
     Drinking water: 2.0%/°C  
     Ultrapure water: 5.2%/°C  
 
+
 ## Conversion to PPM
 
-### PPM Configuration Parameters:
+### PPM Configuration Parameters
+--------------------------------  
     Hana      [USA]        PPMconversion:  0.5  
     Eutech    [EU]         PPMconversion:  0.64  
     Tranchen  [Australia]  PPMconversion:  0.7  
 
+The PPM value can be calculated using:
+
+    ppm = Ec * PPMconversion  
 
 
 
