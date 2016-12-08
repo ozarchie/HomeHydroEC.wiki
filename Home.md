@@ -7,16 +7,21 @@ See Michaels blog for more detail ... www.MichaelRatcliffe.com/projects
 An Arduino is used to drive voltage onto the probe and determine the EC of the solution  
 ## Probe Description
 US plugs are available in many different metals, but ones for export are typically solid metal, with a hard exterior coating. The probes are typically 1.7cm long, .6cm wide and are suitable for EC measurements in the 1uS to 1mS range.  
+
 In the original design -  
+One probe tip is connected to a digital output pin on the Arduino. The other probe tip is connected to ground. The first output is driven high (5V). The voltage at the junction of the probe tip and the sense resistor is measured. The voltage drop is in the ratio of (1/EC) of the solution and the resistance of the sense resistor.    
 
-1. One probe tip is connected to a digital output pin on the Arduino. 
-1. The other probe tip is connected to a sense resistor which is then connected to a second digital output pin.  
-1. The first output is driven high (5V) and the second output is driven low (0V).  
-1. The voltage at the junction of the probe tip and the sense resistor is measured.  
-1. The voltage drop is in the ratio of (1/EC) of the solution and the resistance of the sense resistor.    
+The hardware used is similar, but an extra resistor and an extra analog input allows the use of a square wave drive to the solution. See Schematic below:  
+ 
+![Schematic](https://cloud.githubusercontent.com/assets/6479143/21031359/c254f52c-bdee-11e6-8f4b-8af198f6637a.png)  
 
-The hardware used is similar, but an extra resistor and an extra analog input allows the use of a square wave drive to the solution  
-The goal is to reduce fouling on the probe. This is achieved by changing the polarity of the measurement each time a reading is accumulated.  
+The goal of using the square wave is to reduce fouling on the probe. This is achieved by changing the polarity of the measurement each time a reading is accumulated by swapping which pin is positive and which pin is ground. The analog input is sensed at the top of the resistor in the ground leg and the voltage used to determine the sense current (Is) using Is=Vs/Rs. The resistance, Rec, of the solution can then be calculated using Rec=Vec/Is, where Vec is the voltage across the prongs. The uncompensated EC (ECu) is calculated using ECu=Kcell/Rec, where Kcell is the cell constant. The temperature sensed by the 18B20 is then used to compensate using EC = ECu/(1+(TemperatureCoef/100)*(T−25)).  
+
+    Is  = Vs/Rs  
+    Rec = Vec/Is
+    ECu = Kcell/Rec
+    EC  = ECu/(1+(TemperatureCoef/100)*(T−25))
+
 
 ## EC Description
  Typical Conductivity values at 25°C
